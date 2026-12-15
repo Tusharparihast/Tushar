@@ -6,8 +6,8 @@ export default function About() {
     "COMPUTER VISION",
     "AUTOMATION",
     "SOFTWARE ENGINEERING",
-    "AI UNDERGRADUATE",
-    "PROBLEM SOLVER"
+    "AI ENGINEER",
+    "TUTOR"
   ];
 
   return (

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -29,8 +29,8 @@ function MainDashboard() {
 
       <About />
       <Projects />
-      <Skills />
       <TimelineAndCards />
+      <Skills />
       <BlogMarquee />
       <AutoRibbonCarousel />
     </div>
@@ -41,6 +41,7 @@ function AppContent() {
   // Initialize loading state directly based on screen width AND homepage path to avoid sub-page flickering
   const [loading, setLoading] = useState(() => window.innerWidth >= 768 && window.location.pathname === '/');
   const { hash, pathname, state } = useLocation();
+  const navigationType = useNavigationType();
 
   // A persistent lock flag to let subsequent effects know a reload happened
   const isReloadSessionRef = useRef(false);
@@ -65,7 +66,7 @@ function AppContent() {
   // Runs immediately once on mount. Clears memory and forces top placement on hard reloads.
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
-      window.history.scrollRestoration = 'manual';
+      window.history.scrollRestoration = 'auto';
     }
     
     const isReload = window.performance
@@ -144,10 +145,13 @@ function AppContent() {
         }, 10); 
         return () => clearInterval(checkInterval);
       }
-    } else if (pathname === '/' && !hash) {
+    } else if (pathname === '/' && 
+      !hash
+      && navigationType !== 'POP'
+    ) {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
-  }, [hash, pathname, loading, state]);
+  }, [hash, pathname, loading, state, navigationType]);
 
   const shouldBlockScrollToTop = state?.scrollToId || sessionStorage.getItem('return_to_id');
 
