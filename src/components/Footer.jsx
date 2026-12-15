@@ -110,9 +110,6 @@ export default function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <span className="text-xs font-mono uppercase tracking-[0.2em] text-slate-400 font-semibold mb-6">
-              Get in Touch
-            </span>
 
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-white leading-[1.15] mb-6">
               Let&apos;s Build Something Intelligent.
@@ -151,9 +148,9 @@ export default function Footer() {
             {/* Card 1: Email */}
             <a 
               href="mailto:parihasttushar@gmail.com" 
-              className="group bg-[#11182e]/80 hover:bg-[#16203d] border border-slate-800/80 hover:border-slate-700/80 rounded-2xl p-4 md:p-5 transition-all duration-300 ease-out flex items-center gap-4"
+              className="group bg-[#11182e]/80 hover:bg-[#16203d] border border-slate-800/80 hover:border-slate-700/80 rounded-2xl p-4 md:p-5 transition-all duration-300 ease-out flex items-center gap-4 w-full min-[768px]:max-[1200px]:max-w-2xl"
             >
-              <div className="w-12 h-12 rounded-xl bg-blue-900/30 text-blue-400 flex items-center justify-center shrink-0 border border-blue-500/10 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 ease-out">
+              <div className="w-12 h-12 rounded-xl bg-blue-900/30 text-blue-400 flex items-center justify-center shrink-0 border border-blue-500/10 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 ease-out ">
                 <FiMail size={20} />
               </div>
               <div className="flex flex-col min-w-0">
@@ -167,7 +164,7 @@ export default function Footer() {
             {/* Card 2: Phone Number */}
             <a 
               href="tel:+9779840036059" 
-              className="group bg-[#11182e]/80 hover:bg-[#16203d] border border-slate-800/80 hover:border-slate-700/80 rounded-2xl p-4 md:p-5 transition-all duration-300 ease-out flex items-center gap-4"
+              className="group bg-[#11182e]/80 hover:bg-[#16203d] border border-slate-800/80 hover:border-slate-700/80 rounded-2xl p-4 md:p-5 transition-all duration-300 ease-out flex items-center gap-4 w-full min-[768px]:max-[1200px]:max-w-2xl"
             >
               <div className="w-12 h-12 rounded-xl bg-blue-900/30 text-blue-400 flex items-center justify-center shrink-0 border border-blue-500/10 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 ease-out">
                 <FiPhone size={20} />
@@ -185,7 +182,7 @@ export default function Footer() {
               href="https://maps.google.com/?q=Kathmandu,+Nepal" 
               target="_blank" 
               rel="noreferrer"
-              className="group bg-[#11182e]/80 hover:bg-[#16203d] border border-slate-800/80 hover:border-slate-700/80 rounded-2xl p-4 md:p-5 transition-all duration-300 ease-out flex items-center gap-4 cursor-pointer"
+              className="group bg-[#11182e]/80 hover:bg-[#16203d] border border-slate-800/80 hover:border-slate-700/80 rounded-2xl p-4 md:p-5 transition-all duration-300 ease-out flex items-center gap-4 cursor-pointer w-full min-[768px]:max-[1200px]:max-w-2xl"
             >
               <div className="w-12 h-12 rounded-xl bg-blue-900/30 text-blue-400 flex items-center justify-center shrink-0 border border-blue-500/10 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300 ease-out">
                 <FiMapPin size={20} />
