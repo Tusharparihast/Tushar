@@ -134,26 +134,5 @@
       "Cosine Similarity"
     ],
     "github": "https://github.com/Tusharparihast/Information-Retrieval-Lab"
-  },
-  {
-    "id": "cattle-bcs-cv",
-    "domain": "Computer Vision / Deep Learning",
-    "metrics": "Still in the development phase",
-    "title": "Automated Cattle Body Condition Scoring",
-    "shortDescription": "An edge-oriented computer vision pipeline exploring landmark localization and visual feature analysis for automated livestock body condition assessment.",
-    "longDescription": "An applied computer vision project exploring automated cattle body condition assessment from visual inputs. The system focuses on identifying important body regions and skeletal or contour-based cues that can contribute to non-invasive livestock health assessment. The project combines OpenCV preprocessing with deep learning approaches while considering efficient inference for practical edge-based deployment. The broader goal is to support automated livestock monitoring and smart agriculture applications.",
-    "features": [
-      "Landmark Localization: Identifies body regions and visual cues relevant to body condition analysis.",
-      "Computer Vision Pipeline: Combines image preprocessing, feature extraction, and deep learning.",
-      "Edge-Oriented Design: Considers inference efficiency for practical deployment scenarios.",
-      "Smart Agriculture Application: Applies computer vision to livestock monitoring and farm analytics."
-    ],
-    "image": "/images/Projects/BCS.jpeg",
-    "tech": [
-      "OpenCV",
-      "PyTorch",
-      "Python"
-    ],
-    "github": "private"
   }
 ]
