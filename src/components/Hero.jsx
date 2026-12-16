@@ -14,38 +14,53 @@ import {
   FiFacebook
 } from 'react-icons/fi';
 
+// Card styles shared across the Insights deck.
+const CARD_STYLES = [
+  "bg-[#0B1220] text-white border-slate-700",
+  "bg-[#173A63] text-white border-blue-400/30",
+  "bg-[#E9F1FC] text-slate-900 border-blue-200",
+  "bg-[#F7F4EB] text-slate-900 border-amber-200"
+];
+
+// Keep the deck synchronized with the Insights section.
+const INSIGHT_CARDS = blogs.map((blog, idx) => ({
+  id: blog.id,
+  label: blog.tags?.[0] || "INSIGHT",
+  title: blog.title,
+  description: blog.subtitle || "Explore this insight.",
+  style: CARD_STYLES[idx % CARD_STYLES.length]
+}));
+
+// Calculate card positions once.
+const CARD_LAYOUTS = INSIGHT_CARDS.map((_, idx) => {
+  const cardCount = INSIGHT_CARDS.length;
+  const middle = (cardCount - 1) / 2;
+
+  return {
+    fanX: cardCount === 4
+      ? [-108, -72, -36, 0][idx]
+      : -(cardCount - idx - 1) * 36,
+
+    fanRotate: cardCount === 4
+      ? [-12, -5, 5, 12][idx]
+      : (idx - middle) * 8,
+
+    stackedRotate: cardCount === 4
+      ? [-8, -4, 2, 6][idx]
+      : (idx - middle) * 4,
+
+    fanY: cardCount === 4
+      ? [-8, -3, -3, -8][idx]
+      : -3 - Math.abs(idx - middle) * 3.33
+  };
+});
+
 export default function Hero() {
-  const [blink, setBlink] = useState(true);
   const [insightsExpanded, setInsightsExpanded] = useState(false);
   const [activeInsightId, setActiveInsightId] = useState(null);
   const [isFanReady, setIsFanReady] = useState(false);
 
-  // Use the same article data as the Insights section.
-  const cardStyles = [
-    "bg-[#0B1220] text-white border-slate-700",
-    "bg-[#173A63] text-white border-blue-400/30",
-    "bg-[#E9F1FC] text-slate-900 border-blue-200",
-    "bg-[#F7F4EB] text-slate-900 border-amber-200"
-  ];
-
-  const insightCards = blogs.map((blog, idx) => ({
-    id: blog.id,
-    label: blog.tags?.[0] || "INSIGHT",
-    title: blog.title,
-    description: blog.subtitle || "Explore this insight.",
-    style: cardStyles[idx % cardStyles.length]
-  }));
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setBlink((prev) => !prev);
-    }, 500);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  // Prevent individual cards from responding to hover
-  // until the fan expansion animation has finished.
+  // Enable individual card hover after the fan animation finishes.
   useEffect(() => {
     if (!insightsExpanded) {
       setIsFanReady(false);
@@ -58,6 +73,12 @@ export default function Hero() {
 
     return () => clearTimeout(timer);
   }, [insightsExpanded]);
+
+  const collapseInsights = () => {
+    setInsightsExpanded(false);
+    setActiveInsightId(null);
+    setIsFanReady(false);
+  };
 
   return (
     <section
@@ -255,44 +276,27 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* INTERACTIVE INSIGHTS CARD DECK */}
+      {/* DESKTOP-ONLY INTERACTIVE INSIGHTS CARD DECK */}
       <motion.div
-        className="absolute bottom-12 right-4 sm:right-8 md:right-12 lg:right-16 z-30 w-[190px] sm:w-[210px] h-[165px]"
+        className="
+          hidden md:block
+          absolute bottom-12 right-12 lg:right-16
+          z-30 w-[210px] h-[165px]
+        "
         onHoverStart={() => {
+          setActiveInsightId(null);
           setInsightsExpanded(true);
-          setActiveInsightId(null);
         }}
-        onHoverEnd={() => {
-          setInsightsExpanded(false);
-          setActiveInsightId(null);
-          setIsFanReady(false);
-        }}
+        onHoverEnd={collapseInsights}
       >
 
         {/* CARD STACK */}
         <div className="relative w-full h-[140px]">
 
-          {insightCards.map((card, idx) => {
-            const cardCount = insightCards.length;
-            const middle = (cardCount - 1) / 2;
-
-            const fanOffsets = cardCount === 4
-              ? [-108, -72, -36, 0][idx]
-              : -(cardCount - idx - 1) * 36;
-
-            const fanRotations = cardCount === 4
-              ? [-12, -5, 5, 12][idx]
-              : (idx - middle) * 8;
-
-            const stackedRotations = cardCount === 4
-              ? [-8, -4, 2, 6][idx]
-              : (idx - middle) * 4;
-
-            const fanY = cardCount === 4
-              ? [-8, -3, -3, -8][idx]
-              : -3 - Math.abs(idx - middle) * 3.33;
-
+          {INSIGHT_CARDS.map((card, idx) => {
+            const layout = CARD_LAYOUTS[idx];
             const isActive = activeInsightId === card.id;
+            const cardCount = INSIGHT_CARDS.length;
 
             return (
               <motion.div
@@ -302,18 +306,18 @@ export default function Hero() {
                   zIndex: isActive ? cardCount + 1 : idx + 1
                 }}
                 onHoverStart={() => {
-                  if (isFanReady) {
+                  if (isFanReady && insightsExpanded) {
                     setActiveInsightId(card.id);
                   }
                 }}
                 animate={{
-                  x: insightsExpanded ? fanOffsets : idx * 2,
+                  x: insightsExpanded ? layout.fanX : idx * 2,
                   y: insightsExpanded
-                    ? fanY + (isActive ? -12 : 0)
+                    ? layout.fanY + (isActive ? -12 : 0)
                     : idx * -2,
                   rotate: insightsExpanded
-                    ? fanRotations
-                    : stackedRotations,
+                    ? layout.fanRotate
+                    : layout.stackedRotate,
                   scale: isActive ? 1.06 : 1
                 }}
                 transition={{
@@ -325,14 +329,10 @@ export default function Hero() {
               >
                 <Link
                   to={`/blog/${card.id}`}
-                  onClick={() => {
-                    setInsightsExpanded(false);
-                    setActiveInsightId(null);
-                    setIsFanReady(false);
-                  }}
+                  onClick={collapseInsights}
                   aria-label={`Read insight: ${card.title}`}
                   className={`
-                    block w-[164px] sm:w-[190px] h-[124px] sm:h-[138px]
+                    block w-[190px] h-[138px]
                     rounded-2xl border p-4 overflow-hidden
                     shadow-xl shadow-slate-900/15
                     hover:shadow-2xl transition-shadow duration-300
@@ -352,15 +352,13 @@ export default function Hero() {
 
                     {/* TITLE AND DESCRIPTION */}
                     <div className="mt-2 flex-1 min-h-0 overflow-hidden pb-2">
-
-                      <h3 className="text-sm sm:text-base font-bold leading-tight mb-1 line-clamp-2 break-words">
+                      <h3 className="text-base font-bold leading-tight mb-1 line-clamp-2 break-words">
                         {card.title}
                       </h3>
 
-                      <p className="text-[10px] sm:text-xs opacity-75 leading-[1.35] line-clamp-2 break-words">
+                      <p className="text-xs opacity-75 leading-[1.35] line-clamp-2 break-words">
                         {card.description}
                       </p>
-
                     </div>
                   </div>
                 </Link>
@@ -370,21 +368,8 @@ export default function Hero() {
 
         </div>
 
-        {/* MOBILE EXPAND BUTTON */}
-        <button
-          type="button"
-          onClick={() => {
-            setInsightsExpanded((prev) => !prev);
-            setActiveInsightId(null);
-          }}
-          className="md:hidden absolute -bottom-1 right-0 px-3 py-1.5 rounded-full bg-slate-900 text-white text-[10px] font-mono shadow-lg"
-          aria-expanded={insightsExpanded}
-        >
-          {insightsExpanded ? "Close Cards" : "Explore Insights"}
-        </button>
-
         {/* DESKTOP HINT */}
-        <span className="hidden md:block absolute -bottom-1 right-0 text-[9px] font-mono tracking-widest text-slate-700 whitespace-nowrap">
+        <span className="absolute -bottom-1 right-0 text-[9px] font-mono tracking-widest text-slate-700 whitespace-nowrap">
           HOVER TO EXPLORE
         </span>
 
