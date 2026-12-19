@@ -1,3 +1,4 @@
+import SEO from './SEO';
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useParams, Link } from 'react-router-dom';
@@ -37,12 +38,13 @@ export default function ProjectDetails() {
 
   return (
     <div className="min-h-screen bg-slate-50 py-24 px-6 md:px-12 lg:px-24 relative z-10 select-none">
+      <SEO
+        title={`${project.title} | Tushar Parihast`}
+        description={project.shortDescription}
+        path={`/projects/${project.id}`}
+        image={project.image}
+      />
       <div className="max-w-4xl mx-auto">
-        
-        <Link to="/" state={{ scrollToId: 'projects' }} className="inline-flex items-center gap-2 text-sm font-mono text-slate-500 hover:text-blue-600 transition-colors mb-8 uppercase">
-          <FiArrowLeft /> Back to Dashboard
-        </Link>
-
         <div className="border-b border-slate-200 pb-8 mb-8">
           <span className="text-xs font-mono font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full uppercase tracking-wider">
             {project.domain}

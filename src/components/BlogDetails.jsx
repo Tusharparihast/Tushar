@@ -1,16 +1,15 @@
+
+import SEO from './SEO';
 import { useParams } from 'react-router-dom';
 // Swapped standard Link for HashLink to support anchor section scrolling
 import { HashLink as Link } from 'react-router-hash-link'; 
 import { FiArrowLeft, FiClock, FiCalendar } from 'react-icons/fi';
 import ReactMarkdown from 'react-markdown'; 
 import blogArticles from '../data/blogsData.json';
-
 export default function BlogDetails() {
   const { id } = useParams();
-  
   // Find the matching article
   const article = blogArticles.find((b) => b.id === id);
-
   // Guard Clause 1: If article id doesn't match anything in JSON
   if (!article) {
     return (
@@ -23,12 +22,16 @@ export default function BlogDetails() {
       </div>
     );
   }
-
   return (
     <div className="min-h-screen bg-slate-50 py-24 px-6 md:px-12 lg:px-24 relative z-10">
-      
+      <SEO
+        title={`${article.title} | Tushar Parihast`}
+        description={article.subtitle}
+        path={`/blog/${article.id}`}
+        image={article.image}
+        type="article"
+      />
       <div className="max-w-3xl mx-auto bg-white border border-slate-200/60 p-8 md:p-12 rounded-3xl shadow-xl shadow-slate-200/40">
-        
         {/* Points directly to the #blog section on the home page dashboard */}
         <Link 
           to="/#blog" 
@@ -36,13 +39,11 @@ export default function BlogDetails() {
         >
           <FiArrowLeft /> Back to Dashboard
         </Link>
-
         {/* Header Metadata Block */}
         <div className="border-b border-slate-100 pb-6 mb-8">
           <h1 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight mb-4">
             {article.title || "Untitled Article"}
           </h1>
-          
           <div className="flex flex-wrap gap-4 text-xs font-mono text-slate-400">
             <span className="flex items-center gap-1.5">
               <FiCalendar /> {article.date || "Recent"}
@@ -52,7 +53,6 @@ export default function BlogDetails() {
             </span>
           </div>
         </div>
-
         {/* Article Body Content with Markdown Parsing Rules */}
         <article className="prose prose-slate max-w-none text-slate-700 text-base md:text-lg leading-relaxed font-normal prose-headings:text-slate-900 prose-headings:font-black prose-strong:text-slate-900 prose-li:marker:text-blue-500">
           {article.content ? (
@@ -80,7 +80,6 @@ export default function BlogDetails() {
             <p className="text-slate-400 italic">No content specifications logged in this pipeline node yet.</p>
           )}
         </article>
-
       </div>
     </div>
   );
