@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tushar.info.np/sitemap.xml
