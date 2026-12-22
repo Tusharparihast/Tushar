@@ -7,8 +7,6 @@ import { FiArrowLeft, FiClock, FiCalendar } from 'react-icons/fi';
 import ReactMarkdown from 'react-markdown';
 import blogArticles from '../data/blogsData.json';
 
-const SITE_URL = 'https://tushar.info.np';
-
 export default function BlogDetails() {
   const { id } = useParams();
 
@@ -28,43 +26,6 @@ export default function BlogDetails() {
     );
   }
 
-  // Generate structured data only for articles with actual content
-  const isPublishedArticle = Boolean(article.content?.trim());
-
-  const articleUrl = `${SITE_URL}/blog/${article.id}`;
-
-  const articleImage = article.image
-    ? new URL(
-        article.image.startsWith('/') ? article.image : `/${article.image}`,
-        SITE_URL
-      ).toString()
-    : undefined;
-
-  const blogStructuredData = {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    '@id': `${articleUrl}#blogposting`,
-    headline: article.title,
-    description: article.subtitle,
-    url: articleUrl,
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': articleUrl,
-    },
-    author: {
-      '@type': 'Person',
-      name: article.author,
-      url: SITE_URL,
-    },
-    ...(articleImage && { image: articleImage }),
-    ...(article.tags?.length && { keywords: article.tags }),
-    inLanguage: 'en',
-    isPartOf: {
-      '@type': 'WebSite',
-      '@id': `${SITE_URL}/#website`,
-    },
-  };
-
   return (
     <div className="min-h-screen bg-slate-50 py-24 px-6 md:px-12 lg:px-24 relative z-10">
       <SEO
@@ -74,16 +35,6 @@ export default function BlogDetails() {
         image={article.image}
         type="article"
       />
-
-      {/* BlogPosting Structured Data */}
-      {isPublishedArticle && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(blogStructuredData),
-          }}
-        />
-      )}
 
       <div className="max-w-3xl mx-auto bg-white border border-slate-200/60 p-8 md:p-12 rounded-3xl shadow-xl shadow-slate-200/40">
         {/* Points directly to the #blog section on the home page dashboard */}
