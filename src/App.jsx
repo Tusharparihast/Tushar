@@ -17,14 +17,11 @@ import ArchiveTimeline from './components/ArchiveTimeline';
 import Skills from './components/Skills';
 import BubbleBackground from './components/BubbleBackground';
 
-import HomeStructuredData from './components/HomeStructuredData';
-
-
 function MainDashboard() {
   return (
     <div id="top">
-      <HomeStructuredData />
       <Hero />
+      
       {/* Hidden on mobile viewports, rendered on desktop/tablet layout scales */}
       <div className="hidden md:block">
         <BubbleBackground />

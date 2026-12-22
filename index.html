@@ -54,6 +54,46 @@
       content="Explore my AI, machine learning, computer vision, and automation projects."
     />
 
+    <!-- Structured Data: Person and Website -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://tushar.info.np/#person",
+            "name": "Tushar Parihast",
+            "url": "https://tushar.info.np/",
+            "jobTitle": "Artificial Intelligence Student",
+            "description": "Artificial Intelligence undergraduate at Kathmandu University, interested in machine learning, computer vision, and AI automation.",
+            "sameAs": [
+              "https://github.com/Tusharparihast",
+              "https://www.linkedin.com/in/tushar-parihast-422107267/",
+              "https://www.facebook.com/tushar.parihast.7",
+              "https://www.instagram.com/tus_rparihast/"
+            ],
+            "knowsAbout": [
+              "Artificial Intelligence",
+              "Machine Learning",
+              "Computer Vision",
+              "AI Automation",
+              "Generative AI"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://tushar.info.np/#website",
+            "name": "Tushar Parihast Portfolio",
+            "url": "https://tushar.info.np/",
+            "description": "Portfolio showcasing Tushar Parihast's work in artificial intelligence, machine learning, computer vision, and AI automation.",
+            "author": {
+              "@id": "https://tushar.info.np/#person"
+            }
+          }
+        ]
+      }
+    </script>
+
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
