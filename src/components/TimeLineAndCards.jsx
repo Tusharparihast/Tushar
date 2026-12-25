@@ -24,12 +24,12 @@ export default function TimelineAndCards() {
       desc: "Teaching programming & maths to North American K–12 students through interactive, project-based lessons. ",
       tag: "Python • Programming • Teaching"
     },
-    {
+    /*{/*
       title: "AI Research Intern (Guru Technology)",
       duration: "Nov 2026 - Present",
       desc: "Working on a text-to-image research project focused on preserving the authentic handmade visual style of traditional artwork from Nepal.",
       tag: "Generative AI • Research "
-    }
+    */
   ];
 
   const achievements = [
