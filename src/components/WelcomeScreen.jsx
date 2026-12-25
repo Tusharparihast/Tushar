@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import WelcomeCat from "./WelcomeCat";
 
 const GREETINGS = [
   { text: "नमस्ते",    lang: "Nepali"   },
@@ -186,10 +187,7 @@ export default function CatSplash({ onDone }) {
 
   if (done) return null;
 
-  const catFading  = inkPhase !== "idle" && inkPhase !== "flood";
-  const isGreeting = inkPhase === "idle";
-  const prayVisible = prayPhase === "praying";
-  const prayRetract = prayPhase === "retracting";
+  const catFading = inkPhase !== "idle" && inkPhase !== "flood";
 
   return (
     <>
@@ -277,7 +275,7 @@ export default function CatSplash({ onDone }) {
           position: relative;
           z-index: 2;
           width: min(375px, 82vw);
-          overflow: visible;
+          aspect-ratio: 220 / 270;
           opacity: ${catFading ? 0 : 1};
           transition: opacity 360ms ease-in;
         }
@@ -380,106 +378,49 @@ export default function CatSplash({ onDone }) {
           100% { width: 100%; }
         }
 
-        /* ── Cat animations ── */
-        .cs-eyes {
-          animation: csBlink 3.8s step-end infinite;
-          transform-origin: 110px 88px;
+        /* ── 3D cat: still render underneath, live canvas on top ── */
+        .cs-cat-still,
+        .cs-cat-live,
+        .cs-cat-live canvas {
+          position: absolute;
+          inset: 0;
+          display: block;
+          width: 100%;
+          height: 100%;
         }
-        @keyframes csBlink {
-          0%, 90%, 100% { transform: scaleY(1);    }
-          94%            { transform: scaleY(0.06); }
-        }
+        .cs-cat-still { transition: opacity 120ms linear 180ms; }
+        .cs-cat-live  { opacity: 0; transition: opacity 180ms linear; }
+        .cs-live .cs-cat-live  { opacity: 1; }
+        .cs-live .cs-cat-still { opacity: 0; }
 
-        .cs-tail {
-          transform-origin: 155px 215px;
-          animation: csTail 2.2s ease-in-out infinite;
-        }
-        @keyframes csTail {
-          0%, 100% { transform: rotate(-4deg); }
-          50%       { transform: rotate(10deg); }
-        }
-
-        .cs-ear-r {
-          transform-origin: 152px 30px;
-          animation: csEar 4.2s ease-in-out infinite;
-        }
-        @keyframes csEar {
-          0%, 80%, 100% { transform: rotate(0deg);  }
-          88%            { transform: rotate(-8deg); }
-        }
-
-        .cs-body {
-          transform-origin: 110px 198px;
-          animation: csBreathe 3.2s ease-in-out infinite;
-        }
-        @keyframes csBreathe {
-          0%, 100% { transform: scaleY(1);     }
-          50%       { transform: scaleY(1.022); }
-        }
-
-        .cs-paws-group {
-          transform-origin: 110px 160px;
-          animation: csPawsPulse 3.2s ease-in-out infinite;
-          transition: opacity 240ms ease-in;
-        }
-        @keyframes csPawsPulse {
-          0%, 100% { transform: scale(1)    translateY(0px);  }
-          50%       { transform: scale(1.06) translateY(-2px); }
-        }
-
-        .cs-cat-bow {
-          transform-origin: 110px 220px;
-          animation: ${isGreeting ? "csBow 3.2s ease-in-out infinite" : "none"};
-        }
-        @keyframes csBow {
-          0%, 100% { transform: rotate(0deg); }
-          45%, 55% { transform: rotate(2.5deg); }
-        }
-
-        .cs-shadow {
-          transform-origin: 110px 254px;
-          animation: csShadow 3.2s ease-in-out infinite;
-        }
-        @keyframes csShadow {
-          0%, 100% { transform: scaleX(1);    opacity: 0.08; }
-          50%       { transform: scaleX(0.80); opacity: 0.04; }
-        }
-
-        .cs-blush {
-          animation: csBlush 2.6s ease-in-out infinite;
-        }
-        @keyframes csBlush {
-          0%, 100% { opacity: 0.20; }
-          50%       { opacity: 0.36; }
-        }
-
+        /* Greeting over the still; the live scene projects its own onto the fur */
         .cs-greet {
-          opacity: ${greetOpacity};
+          position: absolute;
+          left: 43%;
+          top: 76.6%;
+          transform: translate(-50%, -50%);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 5px;
+          color: #efe9ff;
+          white-space: nowrap;
           transition: opacity ${GREET_FADE}ms ease;
         }
-
-        .cs-pray-left {
-          transform-origin: 66px 192px;
-          opacity: ${prayRetract ? 0 : prayVisible ? 1 : 0};
-          transform: ${prayRetract ? "rotate(55deg) translate(8px, 6px)" : "rotate(0deg)"};
-          transition: transform 280ms ease-in, opacity 240ms ease-in;
-          animation: ${prayVisible ? "csPrayL 3.2s ease-in-out infinite" : "none"};
+        .cs-live .cs-greet { visibility: hidden; }
+        .cs-greet-text {
+          font-family: 'Cormorant Garamond', 'Noto Serif Devanagari', 'Noto Serif JP', serif;
+          font-size: 30px;
+          font-weight: 600;
+          line-height: 1.1;
         }
-        @keyframes csPrayL {
-          0%, 100% { transform: rotate(0deg) translate(0,0);      }
-          50%       { transform: rotate(2.5deg) translate(1px,-2px); }
-        }
-
-        .cs-pray-right {
-          transform-origin: 154px 192px;
-          opacity: ${prayRetract ? 0 : prayVisible ? 1 : 0};
-          transform: ${prayRetract ? "rotate(-55deg) translate(-8px, 6px)" : "rotate(0deg)"};
-          transition: transform 280ms ease-in, opacity 240ms ease-in;
-          animation: ${prayVisible ? "csPrayR 3.2s ease-in-out infinite" : "none"};
-        }
-        @keyframes csPrayR {
-          0%, 100% { transform: rotate(0deg) translate(0,0);       }
-          50%       { transform: rotate(-2.5deg) translate(-1px,-2px); }
+        .cs-greet-lang {
+          font-family: 'Inter', sans-serif;
+          font-size: 9px;
+          font-weight: 600;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          opacity: 0.8;
         }
       `}</style>
 
@@ -498,167 +439,12 @@ export default function CatSplash({ onDone }) {
 
         <canvas className="cs-canvas" ref={canvasRef} />
 
-        <svg
-          ref={catRef}
-          className="cs-stage"
-          viewBox="0 0 220 270"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <defs>
-            <clipPath id="csBodyClip">
-              <ellipse cx="110" cy="198" rx="54" ry="44" />
-            </clipPath>
-            <filter id="pawGlow" x="-60%" y="-60%" width="220%" height="220%">
-              <feGaussianBlur stdDeviation="3.5" result="blur"/>
-              <feMerge>
-                <feMergeNode in="blur"/>
-                <feMergeNode in="SourceGraphic"/>
-              </feMerge>
-            </filter>
-          </defs>
-
-          {/* ground shadow */}
-          <ellipse className="cs-shadow" cx="110" cy="254" rx="50" ry="7" fill="#111622" />
-
-          {/* tail */}
-          <g className="cs-tail">
-            <path
-              d="M155,218 Q192,208 196,184 Q200,158 180,146 Q168,138 158,145"
-              stroke="#111622" strokeWidth="15" strokeLinecap="round" fill="none"
-            />
-            <circle cx="158" cy="145" r="9" fill="#1a202c" />
-          </g>
-
-          {/* full-cat gentle bow wrapper */}
-          <g className="cs-cat-bow">
-
-            {/* body */}
-            <g className="cs-body">
-              <ellipse cx="110" cy="198" rx="54" ry="44" fill="#111622" />
-              <ellipse cx="110" cy="196" rx="30"  ry="28" fill="#1a202c" />
-
-              {/* greeting text inside chest */}
-              <g clipPath="url(#csBodyClip)" className="cs-greet">
-                <text
-                  x="110" y="193"
-                  fontFamily="'Cormorant Garamond', serif"
-                  fontWeight="300" fontSize="14"
-                  fill="#ffffff" textAnchor="middle"
-                  dominantBaseline="middle" letterSpacing="0.04"
-                >
-                  {GREETINGS[greetIndex].text}
-                </text>
-                <text
-                  x="110" y="210"
-                  fontFamily="'Inter', sans-serif"
-                  fontWeight="300" fontSize="5.5"
-                  fill="#ffffff" textAnchor="middle"
-                  dominantBaseline="middle"
-                  letterSpacing="0.2" opacity="0.52"
-                >
-                  {GREETINGS[greetIndex].lang.toUpperCase()}
-                </text>
-              </g>
-
-              {/* paws (feet) */}
-              <ellipse cx="86"  cy="233" rx="16" ry="10" fill="#111622" />
-              <ellipse cx="134" cy="233" rx="16" ry="10" fill="#111622" />
-              {[80,86,92].map(x => (
-                <line key={x} x1={x} y1="229" x2={x} y2="238"
-                  stroke="#2d3748" strokeWidth="1.1" strokeLinecap="round" />
-              ))}
-              {[128,134,140].map(x => (
-                <line key={x} x1={x} y1="229" x2={x} y2="238"
-                  stroke="#2d3748" strokeWidth="1.1" strokeLinecap="round" />
-              ))}
-            </g>
-
-            {/* NAMASTE ARMS */}
-            <g className="cs-pray-left">
-              <path
-                d="M66,192 Q74,178 94,170 Q104,166 110,158"
-                stroke="#718096" strokeWidth="12" strokeLinecap="round"
-                fill="none"
-              />
-            </g>
-
-            <g className="cs-pray-right">
-              <path
-                d="M154,192 Q146,178 126,170 Q116,166 110,158"
-                stroke="#718096" strokeWidth="12" strokeLinecap="round"
-                fill="none"
-              />
-            </g>
-
-            {/* Paws Gesture */}
-            <g
-              className="cs-paws-group"
-              style={{ opacity: prayVisible ? 1 : 0 }}
-              filter="url(#pawGlow)"
-            >
-              <circle cx="110" cy="158" r="15" fill="none" stroke="rgba(147, 51, 234, 0.35)" strokeWidth="3.5"/>
-              <circle cx="105" cy="158" r="9" fill="#a8b8cc"/>
-              <circle cx="115" cy="158" r="9" fill="#a8b8cc"/>
-              <circle cx="105" cy="158" r="7.5" fill="#8a9aad" />
-              <circle cx="115" cy="158" r="7.5" fill="#8a9aad" />
-              <circle cx="102" cy="155" r="2.5" fill="rgba(255,255,255,0.55)"/>
-              <circle cx="112" cy="155" r="2.5" fill="rgba(255,255,255,0.55)"/>
-              <line x1="110" y1="148" x2="110" y2="168" stroke="#4a5a6d" strokeWidth="1.6" strokeLinecap="round"/>
-              <circle cx="104" cy="149" r="3" fill="#a8b8cc"/>
-              <circle cx="110" cy="147.5" r="3" fill="#a8b8cc"/>
-              <circle cx="116" cy="149" r="3" fill="#a8b8cc"/>
-            </g>
-
-            {/* HEAD */}
-            <circle cx="110" cy="90" r="74" fill="#111622" />
-
-            {/* ears */}
-            <path d="M52,44 Q38,6 68,22 Q72,26 66,38 Z"  fill="#111622" />
-            <path d="M55,40 Q44,12 65,24 Q68,28 64,37 Z"  fill="#3a2232" />
-
-            <g className="cs-ear-r">
-              <path d="M168,44 Q182,6 152,22 Q148,26 154,38 Z" fill="#111622" />
-              <path d="M165,40 Q176,12 155,24 Q152,28 156,37 Z" fill="#3a2232" />
-            </g>
-
-            {/* cheeks */}
-            <ellipse className="cs-blush" cx="64"  cy="110" rx="18" ry="11" fill="#e53e3e" />
-            <ellipse className="cs-blush" cx="156" cy="110" rx="18" ry="11" fill="#e53e3e" />
-
-            {/* eyes */}
-            <g className="cs-eyes">
-              <ellipse cx="87"  cy="88" rx="16" ry="18" fill="#f7fafc" />
-              <ellipse cx="87"  cy="90" rx="9"  ry="14" fill="#111622" />
-              <circle  cx="91"  cy="82" r="4.5" fill="white" />
-              <circle  cx="83"  cy="94" r="2"   fill="white" opacity="0.55" />
-
-              <ellipse cx="133" cy="88" rx="16" ry="18" fill="#f7fafc" />
-              <ellipse cx="133" cy="90" rx="9"  ry="14" fill="#111622" />
-              <circle  cx="137" cy="82" r="4.5" fill="white" />
-              <circle  cx="129" cy="94" r="2"   fill="white" opacity="0.55" />
-            </g>
-
-            {/* face details */}
-            <path d="M107,114 Q110,110 113,114 Q117,118 110,124 Q103,118 107,114 Z" fill="#f687b3" />
-            <path d="M102,124 Q106,130 110,126 Q114,130 118,124"
-              stroke="#f687b3" strokeWidth="1.6" fill="none"
-              strokeLinecap="round" strokeLinejoin="round"
-            />
-
-            {/* whiskers */}
-            <line x1="38"  y1="112" x2="92"  y2="117" stroke="#ffffff" strokeWidth="1.1" opacity="0.28" />
-            <line x1="34"  y1="121" x2="92"  y2="121" stroke="#ffffff" strokeWidth="1.1" opacity="0.28" />
-            <line x1="38"  y1="130" x2="92"  y2="125" stroke="#ffffff" strokeWidth="0.9" opacity="0.18" />
-            <line x1="182" y1="112" x2="128" y2="117" stroke="#ffffff" strokeWidth="1.1" opacity="0.28" />
-            <line x1="186" y1="121" x2="128" y2="121" stroke="#ffffff" strokeWidth="1.1" opacity="0.28" />
-            <line x1="182" y1="130" x2="128" y2="125" stroke="#ffffff" strokeWidth="0.9" opacity="0.18" />
-
-            {/* crown */}
-            <path d="M103,20 Q107,11 110,18" stroke="#1a202c" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-            <path d="M110,18 Q113,9  117,18" stroke="#1a202c" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-
-          </g>
-        </svg>
+        <WelcomeCat
+          stageRef={catRef}
+          greeting={GREETINGS[greetIndex]}
+          greetingVisible={greetOpacity === 1}
+          praying={prayPhase === "praying"}
+        />
 
         {/* ── Typography and Progress UI Stack ── */}
         <div className="cs-terminal-layout">
